@@ -10,6 +10,7 @@ on:
   pull_request:
     branches:
       - main
+      - docs
     paths:
       - 'docs/**'
       - '.github/workflows/deploy-docs.yml'
@@ -44,6 +45,7 @@ jobs:
       # 查看 workflow 的文档来获取更多信息
       # @see https://github.com/crazy-max/ghaction-github-pages
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
         uses: crazy-max/ghaction-github-pages@v4
         with:
           # 部署到 gh-pages 分支
