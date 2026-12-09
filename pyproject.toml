@@ -15,14 +15,14 @@ typing-extensions = "^4.5.0"
 
 
 [tool.poetry.group.test.dependencies]
-pylint = "*"
-pytest = "*"
-black = "*"
-flake8 = "*"
-isort = "*"
-ruff = "*"
-pre-commit = "*"
-pre-commit-hooks = "*"
+pylint = "^3.2"
+pytest = "^8.3"
+black = "^24.8"
+flake8 = "^5.0"
+isort = "^5.13"
+ruff = "^0.17"
+pre-commit = "^3.5"
+pre-commit-hooks = "^5.0"
 
 [tool.ruff.lint]
 ignore = [
