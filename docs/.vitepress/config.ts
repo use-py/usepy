@@ -179,6 +179,46 @@ export default withPwa(defineConfig({
               text: 'zip_tuple',
               link: '/api/list/zip_tuple',
             },
+            {
+              text: 'group_by',
+              link: '/api/list/group_by',
+            },
+            {
+              text: 'find',
+              link: '/api/list/find',
+            },
+            {
+              text: 'find_index',
+              link: '/api/list/find_index',
+            },
+            {
+              text: 'intersection',
+              link: '/api/list/intersection',
+            },
+            {
+              text: 'partition',
+              link: '/api/list/partition',
+            },
+            {
+              text: 'take',
+              link: '/api/list/take',
+            },
+            {
+              text: 'take_right',
+              link: '/api/list/take_right',
+            },
+            {
+              text: 'drop',
+              link: '/api/list/drop',
+            },
+            {
+              text: 'drop_right',
+              link: '/api/list/drop_right',
+            },
+            {
+              text: 'nth',
+              link: '/api/list/nth',
+            },
           ],
         },
         {
@@ -199,6 +239,34 @@ export default withPwa(defineConfig({
             {
               text: 'sort_by_value',
               link: '/api/dict/sort_by_value',
+            },
+            {
+              text: 'pick',
+              link: '/api/dict/pick',
+            },
+            {
+              text: 'omit',
+              link: '/api/dict/omit',
+            },
+            {
+              text: 'get',
+              link: '/api/dict/get',
+            },
+            {
+              text: 'deep_merge',
+              link: '/api/dict/deep_merge',
+            },
+            {
+              text: 'map_keys',
+              link: '/api/dict/map_keys',
+            },
+            {
+              text: 'map_values',
+              link: '/api/dict/map_values',
+            },
+            {
+              text: 'invert',
+              link: '/api/dict/invert',
             },
           ],
         },
@@ -245,6 +313,42 @@ export default withPwa(defineConfig({
               text: 'middle_batch',
               link: '/api/string/middle_batch',
             },
+            {
+              text: 'trim',
+              link: '/api/string/trim',
+            },
+            {
+              text: 'trim_start',
+              link: '/api/string/trim_start',
+            },
+            {
+              text: 'trim_end',
+              link: '/api/string/trim_end',
+            },
+            {
+              text: 'truncate',
+              link: '/api/string/truncate',
+            },
+            {
+              text: 'starts_with',
+              link: '/api/string/starts_with',
+            },
+            {
+              text: 'ends_with',
+              link: '/api/string/ends_with',
+            },
+            {
+              text: 'repeat',
+              link: '/api/string/repeat',
+            },
+            {
+              text: 'pad_start',
+              link: '/api/string/pad_start',
+            },
+            {
+              text: 'pad_end',
+              link: '/api/string/pad_end',
+            },
           ],
         },
 
@@ -267,6 +371,34 @@ export default withPwa(defineConfig({
               text: 'timestamp',
               link: '/api/date/timestamp',
             },
+            {
+              text: 'to_datetime',
+              link: '/api/date/to_datetime',
+            },
+            {
+              text: 'is_today',
+              link: '/api/date/is_today',
+            },
+            {
+              text: 'is_yesterday',
+              link: '/api/date/is_yesterday',
+            },
+            {
+              text: 'is_tomorrow',
+              link: '/api/date/is_tomorrow',
+            },
+            {
+              text: 'add_days',
+              link: '/api/date/add_days',
+            },
+            {
+              text: 'add_months',
+              link: '/api/date/add_months',
+            },
+            {
+              text: 'diff_days',
+              link: '/api/date/diff_days',
+            },
           ],
         },
         {
@@ -287,6 +419,18 @@ export default withPwa(defineConfig({
             {
               text: 'throttle',
               link: '/api/decorator/throttle',
+            },
+            {
+              text: 'debounce',
+              link: '/api/decorator/debounce',
+            },
+            {
+              text: 'Debounce',
+              link: '/api/decorator/debounce_class',
+            },
+            {
+              text: 'memoize',
+              link: '/api/decorator/memoize',
             },
           ],
         },
@@ -313,6 +457,26 @@ export default withPwa(defineConfig({
               text: 'to_string',
               link: '/api/converter/to_string',
             },
+            {
+              text: 'to_int',
+              link: '/api/converter/to_int',
+            },
+            {
+              text: 'to_float',
+              link: '/api/converter/to_float',
+            },
+            {
+              text: 'to_json',
+              link: '/api/converter/to_json',
+            },
+            {
+              text: 'from_json',
+              link: '/api/converter/from_json',
+            },
+            {
+              text: 'to_uuid',
+              link: '/api/converter/to_uuid',
+            },
           ],
         },
         {
@@ -325,6 +489,22 @@ export default withPwa(defineConfig({
             {
               text: 'is_url',
               link: '/api/validator/is_url',
+            },
+            {
+              text: 'is_empty',
+              link: '/api/validator/is_empty',
+            },
+            {
+              text: 'is_email',
+              link: '/api/validator/is_email',
+            },
+            {
+              text: 'is_json',
+              link: '/api/validator/is_json',
+            },
+            {
+              text: 'is_number',
+              link: '/api/validator/is_number',
             },
           ],
         },
