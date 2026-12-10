@@ -8,13 +8,15 @@ readme = "README.md"
 license = "MIT"
 classifiers = [
     "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
 packages = [
     { include = 'usepy', from = 'src' }
 ]
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.11"
 typing-extensions = "^4.5.0"
 
 
