@@ -36,8 +36,9 @@ def to_uuid(version: int = 4, namespace: Optional[uuid.UUID] = None, name: Optio
 ```python
 >>> len(to_uuid())
 36
->>> to_uuid(version=1)  # 基于时间戳，每次不同
-'d5f1c2f0-...'
+>>> u = to_uuid(version=1)  # 基于时间戳，每次不同
+>>> len(u), u.count('-')
+(36, 4)
 >>> import uuid
 >>> to_uuid(version=3, namespace=uuid.NAMESPACE_DNS, name='example.com')
 '9073926b-929f-31c2-abc9-fad77ae3e8eb'
@@ -49,5 +50,6 @@ True
 ### 注意事项
 
 - v3 和 v5 是确定性算法，同样的 `namespace` + `name` 每次得到相同结果；v1 和 v4 每次不同。
+- UUID v1 每次调用输出不同，文档示例不要断言具体值。
 - v3 与 v5 的区别是哈希算法（MD5 vs SHA-1），选哪个取决于是否需要与外部系统保持一致。
 - 返回值是 `str`，需要 `uuid.UUID` 对象时自行用 `uuid.UUID(result)` 转换。
