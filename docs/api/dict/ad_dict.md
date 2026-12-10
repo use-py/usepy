@@ -21,7 +21,7 @@ class AdDict(dict):
 ### 例子
 
 ```python
->>> d = ad_dict({'a': 1, 'b': {'c': 2}})
+>>> d = AdDict({'a': 1, 'b': {'c': 2}})
 >>> d.a
 1
 >>> d.b.c
