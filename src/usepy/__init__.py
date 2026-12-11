@@ -23,7 +23,7 @@ __all__ = [
     "uniq",
     "union",
     "key_by",
-    "zip_",
+    "zip_tuple",
     "zip_dict",
     "first",
     "last",
