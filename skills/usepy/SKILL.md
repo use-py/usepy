@@ -7,7 +7,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 # usepy
 
-基准版本：**usepy 0.4.21**（对应 2026-12-11 的 `main`，源码基线 commit `07957db`）。Python 下限 **3.11**。
+基准版本：**usepy 0.5.0**（对应 2026-12-12 的 `main`，发布 commit `61676fb`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、`tests/` 和文档分支为准。usepy 不是单一框架库，而是八个公开分类的“路由型”工具箱；先按数据类型选分类，再查该分类的公开 API。
 
 ## When to use / When not to use
@@ -31,7 +31,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 ```bash
 # shell：usepy 没有 extras
-python -m pip install "usepy==0.4.21"
+python -m pip install "usepy==0.5.0"
 ```
 
 前置条件：
@@ -104,7 +104,7 @@ usepy 的装饰器都在 `usepy.decorator`，公开 7 个名字。工厂型装�
 | `retry` | `@retry(max_attempts=3, retry_interval=1, retry_exceptions=None)` | 同步/异步都支持；最后一次失败抛 `usepy.decorator.retry.MaxRetryError`；默认捕获 `Exception`。 |
 | `catch_error` | `@catch_error(return_val=None)` | 仅适合同步函数；捕获 `Exception`、记 `logging.debug` 并返回 `return_val`。 |
 | `singleton` | `@singleton` | 装饰类；首次构造后复用同一实例，后续构造参数被忽略。 |
-| `throttle` | `@throttle(delay=2)` | 进程内节流；被抑制的调用返回 `None`，初始调用可立即执行。 |
+| `throttle` | `@throttle(delay=2)` | 同步/异步函数都支持；进程内节流；被抑制的调用返回 `None`，初始调用可立即执行。 |
 | `debounce` | `@debounce(delay=0.5)` | 进程内防抖；立即返回 `None`，只有最后一次调用会在延时后执行。 |
 | `Debounce` | `@Debounce(delay=0.5)` | 与 `debounce` 相同的类形式，可复用同一个装饰器实例。 |
 
@@ -145,7 +145,7 @@ ok 2
 
 ## FastAPI
 
-usepy 0.4.21 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
+usepy 0.5.0 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
 
 ## Backend choices
 
@@ -372,7 +372,7 @@ python -m pip install pytest
 python -m pytest -q tests
 ```
 
-预期（0.4.21、Python 3.11）：`521 passed`。
+预期（0.5.0、Python 3.11）：`521 passed`。
 
 隔离环境验证（不要复用仓库虚拟环境）：
 
@@ -383,7 +383,7 @@ python3.11 -m venv /tmp/usepy-skill-venv
 /tmp/usepy-skill-venv/bin/python -c 'import importlib.metadata as m; print(m.version("usepy"))'
 ```
 
-如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.4.21"`。预期版本输出 `0.4.21`。
+如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.5.0"`。预期版本输出 `0.5.0`。
 
 公开 API 审计脚本：
 
@@ -424,7 +424,8 @@ print(f"public API OK: {total} names")
 
 ## Version & compatibility
 
-- **基准**：`usepy 0.4.21`，源码基线 commit `07957db`（2026-12-11）；MIT，纯 Python wheel。
+- **基准**：`usepy 0.5.0`，发布 commit `61676fb`（2026-12-12）；MIT，纯 Python wheel。
+- **0.5.0 相对 0.4.21 的兼容变化**：Python 下限从 3.7 提升到 3.11；八个分类的公开名从 49 个增加到 94 个；`throttle` 增加 async 函数支持；顶层 `__all__` 中不存在的 `zip_` 已改为实际存在的 `zip_tuple`（0.4.21 的 `from usepy import *` 会因 `zip_` 不存在而抛 `AttributeError`）。
 - **Python 边界**：`pyproject.toml` 要求 `^3.11`，即 `>=3.11,<4.0`；classifiers 和 CI 只声明/覆盖 3.11、3.12。
 - **依赖边界**：唯一运行时依赖为 `typing-extensions>=4.5.0`；没有可选 extras，也没有第三方日期解析依赖。
 - **版本读取**：包内没有 `__version__`；使用 `importlib.metadata.version("usepy")`。项目仍是 0.x，minor 版本可能承载 breaking change。
