@@ -44,7 +44,7 @@ jobs:
       # @see https://github.com/crazy-max/ghaction-github-pages
       - name: Deploy to GitHub Pages
         if: github.event_name == 'push'
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@v5
         with:
           # 部署到 gh-pages 分支
           target_branch: gh-pages
