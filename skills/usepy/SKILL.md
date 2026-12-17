@@ -7,7 +7,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 # usepy
 
-基准版本：**usepy 0.5.0**（对应 2026-12-12 的 `main`，发布 commit `61676fb`）。Python 下限 **3.11**。
+基准版本：**usepy 0.5.1**（对应 2026-12-17 的 `main`，发布 commit `dc38ed6`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、`tests/` 和文档分支为准。usepy 不是单一框架库，而是八个公开分类的“路由型”工具箱；先按数据类型选分类，再查该分类的公开 API。
 
 ## When to use / When not to use
@@ -31,7 +31,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 ```bash
 # shell：usepy 没有 extras
-python -m pip install "usepy==0.5.0"
+python -m pip install "usepy==0.5.1"
 ```
 
 前置条件：
@@ -145,7 +145,7 @@ ok 2
 
 ## FastAPI
 
-usepy 0.5.0 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
+usepy 0.5.1 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
 
 ## Backend choices
 
@@ -347,7 +347,7 @@ usepy 没有初始化对象或配置文件；下表只列会影响调用结果�
 
 ## Common pitfalls
 
-1. **顶层 `__all__` 不是完整分类索引**：当前 `usepy.__all__` 只有 49 个名字；`from usepy import find`、`from usepy import trim` 等仍可显式导入，但 `from usepy import *` 只会得到那 49 个。需要完整能力时按分类模块显式导入。
+1. **顶层 `__all__` 已是完整分类索引**：`usepy.__all__` 含全部 94 个名字（八个分类 `__all__` 的并集），`from usepy import *` 会一次性拿到全部公开 API。注意它仍会遮蔽同名内置函数，详见下一条。
 2. **`format`、`get`、`parse`、`find` 会遮蔽同名内置函数/局部函数**：在模块里同时使用内置 `format`/`get` 或本地 `parse` 时，优先写 `from usepy.date import format as format_datetime` 这类别名。
 3. **工厂装饰器不要漏括号**：`@retry(...)`、`@catch_error(...)`、`@throttle(...)`、`@debounce(...)` 都需要参数；`@memoize`、`@singleton` 则直接使用。
 4. **`throttle`/`debounce` 的返回语义不是返回值缓存**：被节流的调用返回 `None`；防抖包装器立即返回 `None`，真正执行在计时器线程里。不要依赖包装器返回值确认副作用完成。
@@ -372,7 +372,7 @@ python -m pip install pytest
 python -m pytest -q tests
 ```
 
-预期（0.5.0、Python 3.11）：`521 passed`。
+预期（0.5.1、Python 3.11）：`522 passed`。
 
 隔离环境验证（不要复用仓库虚拟环境）：
 
@@ -383,7 +383,7 @@ python3.11 -m venv /tmp/usepy-skill-venv
 /tmp/usepy-skill-venv/bin/python -c 'import importlib.metadata as m; print(m.version("usepy"))'
 ```
 
-如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.5.0"`。预期版本输出 `0.5.0`。
+如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.5.1"`。预期版本输出 `0.5.1`。
 
 公开 API 审计脚本：
 
@@ -420,14 +420,15 @@ print(f"public API OK: {total} names")
 
 - 执行 Quick start，输出与文档一致，`memoize` 的计数为 1。
 - 执行 `Backend choices` 下的八个 `# file: routes/*_minimal.py` 示例，逐段输出与文档一致。
-- 逐项核对上文每个公开名字都能从对应 `usepy.<category>.__all__` 与顶层 `usepy` 显式导入；顶层星号导入只断言 49 个 `usepy.__all__` 名字。
+- 逐项核对上文每个公开名字都能从对应 `usepy.<category>.__all__` 与顶层 `usepy` 显式导入；顶层 `from usepy import *` 应得到全部 94 个 `usepy.__all__` 名字。
 
 ## Version & compatibility
 
-- **基准**：`usepy 0.5.0`，发布 commit `61676fb`（2026-12-12）；MIT，纯 Python wheel。
+- **基准**：`usepy 0.5.1`，发布 commit `dc38ed6`（2026-12-17）；MIT，纯 Python wheel。
+- **0.5.1 相对 0.5.0 的兼容变化**：纯新增，无破坏性改动。顶层 `__all__` 从 49 个补全到 94 个（八个分类 `__all__` 的并集，无重名、无多余），`from usepy import *` 不再缺失 `trim`、`find`、`get` 等 45 个名字。
 - **0.5.0 相对 0.4.21 的兼容变化**：Python 下限从 3.7 提升到 3.11；八个分类的公开名从 49 个增加到 94 个；`throttle` 增加 async 函数支持；顶层 `__all__` 中不存在的 `zip_` 已改为实际存在的 `zip_tuple`（0.4.21 的 `from usepy import *` 会因 `zip_` 不存在而抛 `AttributeError`）。
 - **Python 边界**：`pyproject.toml` 要求 `^3.11`，即 `>=3.11,<4.0`；classifiers 和 CI 只声明/覆盖 3.11、3.12。
 - **依赖边界**：唯一运行时依赖为 `typing-extensions>=4.5.0`；没有可选 extras，也没有第三方日期解析依赖。
 - **版本读取**：包内没有 `__version__`；使用 `importlib.metadata.version("usepy")`。项目仍是 0.x，minor 版本可能承载 breaking change。
-- **导入兼容**：八个分类共 94 个公开名都可通过 `from usepy import <name>` 显式导入；`from usepy import *` 受顶层 `__all__` 限制，目前只有 49 个。
+- **导入兼容**：八个分类共 94 个公开名都可通过 `from usepy import <name>` 显式导入；顶层 `__all__` 自 0.5.1 起也包含全部 94 个名字，`from usepy import *` 会拿到完整公开 API。
 - **发布边界**：`skills/usepy/SKILL.md` 只存在于 GitHub 仓库供 `npx skills add` 读取，不会进入 wheel；wheel 只打包 `src/usepy`。
