@@ -7,7 +7,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 # usepy
 
-基准版本：**usepy 0.5.2**（对应 2026-12-17 的 `main`，发布 commit `dafefba`）。Python 下限 **3.11**。
+基准版本：**usepy 0.5.3**（对应 2026-12-28 的 `main`，发布 commit `7468c83`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、`tests/` 和文档分支为准。usepy 不是单一框架库，而是八个公开分类的“路由型”工具箱；先按数据类型选分类，再查该分类的公开 API。
 
 ## When to use / When not to use
@@ -31,7 +31,7 @@ description: "当需要在 Python 项目中使用 usepy 的列表、字典、字
 
 ```bash
 # shell：usepy 没有 extras
-python -m pip install "usepy==0.5.2"
+python -m pip install "usepy==0.5.3"
 ```
 
 前置条件：
@@ -145,7 +145,7 @@ ok 2
 
 ## FastAPI
 
-usepy 0.5.2 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
+usepy 0.5.3 不提供 FastAPI 集成、路由缓存或 Request/Response 钩子，这一节在这里是明确的“不适用”边界。Web 项目可以在路由函数里直接调用 usepy 的纯函数；如果需要 FastAPI 缓存接入，应选 `use-cache` 的 FastAPI 集成，而不是 usepy。
 
 ## Backend choices
 
@@ -372,7 +372,7 @@ python -m pip install pytest
 python -m pytest -q tests
 ```
 
-预期（0.5.2、Python 3.11）：`523 passed`。
+预期（0.5.3、Python 3.11）：`538 passed`。
 
 隔离环境验证（不要复用仓库虚拟环境）：
 
@@ -383,7 +383,7 @@ python3.11 -m venv /tmp/usepy-skill-venv
 /tmp/usepy-skill-venv/bin/python -c 'import usepy; print(usepy.__version__)'
 ```
 
-如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.5.2"`。预期版本输出 `0.5.2`。
+如果验证发布版，把最后一行安装替换为 `pip install "usepy==0.5.3"`。预期版本输出 `0.5.3`。
 
 公开 API 审计脚本：
 
@@ -424,7 +424,8 @@ print(f"public API OK: {total} names")
 
 ## Version & compatibility
 
-- **基准**：`usepy 0.5.2`，发布 commit `dafefba`（2026-12-17）；MIT，纯 Python wheel。
+- **基准**：`usepy 0.5.3`，发布 commit `7468c83`（2026-12-28）；MIT，纯 Python wheel。
+- **0.5.3 相对 0.5.2 的兼容变化**：修复 issue #55 的 5 个边界行为问题：`capitalize` 仅将首字符大写；异步 `debounce` 改在调用方事件循环调度（loop 提前关闭会取消待执行调用）；`dynamic_import` 对无法解析的名称抛 `ImportError` 且失败不残留 `sys.path` 修改；`take`/`drop` 在 `n <= 0` 时分别返回 `[]` / 原列表副本；`is_url` 对 http/https 要求 netloc 非空并拒绝空白（自定义 scheme 保持原行为）。
 - **0.5.2 相对 0.5.1 的兼容变化**：纯新增，无破坏性改动。新增顶层 `usepy.__version__`，从 `importlib.metadata` 读取安装版本，元数据缺失时回退 `0.0.0`；该名字不进入 `__all__`。
 - **0.5.1 相对 0.5.0 的兼容变化**：纯新增，无破坏性改动。顶层 `__all__` 从 49 个补全到 94 个（八个分类 `__all__` 的并集，无重名、无多余），`from usepy import *` 不再缺失 `trim`、`find`、`get` 等 45 个名字。
 - **0.5.0 相对 0.4.21 的兼容变化**：Python 下限从 3.7 提升到 3.11；八个分类的公开名从 49 个增加到 94 个；`throttle` 增加 async 函数支持；顶层 `__all__` 中不存在的 `zip_` 已改为实际存在的 `zip_tuple`（0.4.21 的 `from usepy import *` 会因 `zip_` 不存在而抛 `AttributeError`）。
