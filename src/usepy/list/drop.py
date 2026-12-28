@@ -22,6 +22,8 @@ def drop(arr: Sequence[T], n: int = 1) -> List[T]:
         >>> drop([1, 2, 3], 10)
         []
     """
+    if n <= 0:
+        return list(arr)
     return list(arr[n:])
 
 

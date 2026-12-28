@@ -22,6 +22,8 @@ def take(arr: Sequence[T], n: int = 1) -> List[T]:
         >>> take([1, 2, 3], 10)
         [1, 2, 3]
     """
+    if n <= 0:
+        return []
     return list(arr[:n])
 
 

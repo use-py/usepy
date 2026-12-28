@@ -34,6 +34,10 @@ def is_url(url: str, allowed_schemes: Optional[List[str]] = None) -> bool:
     try:
         result = urlparse(url)
         if result.scheme and result.scheme in allowed_schemes:
+            if result.scheme in ("http", "https") and not result.netloc:
+                return False
+            if any(ch.isspace() for ch in url):
+                return False
             return True
     except ValueError:
         logger.debug(f"Invalid URL format: {url}")

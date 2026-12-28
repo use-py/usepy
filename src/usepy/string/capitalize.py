@@ -19,4 +19,4 @@ def capitalize(string: T) -> T:
         >>> capitalize('FRED')
         'Fred'
     """
-    return string.title()
+    return string.capitalize()

@@ -40,15 +40,14 @@ class Debounce:
 
         @wraps(func)
         async def async_wrapper(*args, **kwargs):
+            loop = asyncio.get_running_loop()
             with self.lock:
                 if self.timer:
                     self.timer.cancel()
-                
-                async def execute():
-                    return await func(*args, **kwargs)
-                
-                self.timer = threading.Timer(self.delay, lambda: asyncio.run(execute()))
-                self.timer.start()
+
+                self.timer = loop.call_later(
+                    self.delay, lambda: loop.create_task(func(*args, **kwargs))
+                )
 
         return async_wrapper if asyncio.iscoroutinefunction(func) else wrapper
 

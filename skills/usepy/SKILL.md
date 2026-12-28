@@ -105,7 +105,7 @@ usepy 的装饰器都在 `usepy.decorator`，公开 7 个名字。工厂型装�
 | `catch_error` | `@catch_error(return_val=None)` | 仅适合同步函数；捕获 `Exception`、记 `logging.debug` 并返回 `return_val`。 |
 | `singleton` | `@singleton` | 装饰类；首次构造后复用同一实例，后续构造参数被忽略。 |
 | `throttle` | `@throttle(delay=2)` | 同步/异步函数都支持；进程内节流；被抑制的调用返回 `None`，初始调用可立即执行。 |
-| `debounce` | `@debounce(delay=0.5)` | 进程内防抖；立即返回 `None`，只有最后一次调用会在延时后执行。 |
+| `debounce` | `@debounce(delay=0.5)` | 进程内防抖；立即返回 `None`，只有最后一次调用会在延时后执行；同步分支在计时器线程执行，异步分支在调用方事件循环执行（loop 提前关闭则取消）。 |
 | `Debounce` | `@Debounce(delay=0.5)` | 与 `debounce` 相同的类形式，可复用同一个装饰器实例。 |
 
 ```python
@@ -336,21 +336,21 @@ usepy 没有初始化对象或配置文件；下表只列会影响调用结果�
 
 | 分类 | 公开数 | 默认值与边界 |
 | --- | ---: | --- |
-| `usepy.list` | 28 | `take/drop` 默认 `n=1`；`sample` 默认 `count=1` 且返回单个值，`count>1` 才返回列表；`uniq` 默认保序；`flatten` 默认只展开一层。 |
+| `usepy.list` | 28 | `take/drop` 默认 `n=1`，`n <= 0` 时 `take` 返回 `[]`、`drop` 返回原列表副本；`sample` 默认 `count=1` 且返回单个值，`count>1` 才返回列表；`uniq` 默认保序；`flatten` 默认只展开一层。 |
 | `usepy.dict` | 11 | `sort_by_key/sort_by_value` 默认升序；`get` 的默认值是 `None`，路径支持点字符串或 key 列表；`deep_merge` 递归合并嵌套字典。 |
-| `usepy.string` | 19 | `truncate` 默认 `length=30, omission="..."`；`middle/middle_batch` 的起止标记可省略；`pad_start/pad_end` 默认空格填充。 |
+| `usepy.string` | 19 | `capitalize` 只把首字符大写、其余小写；`truncate` 默认 `length=30, omission="..."`；`middle/middle_batch` 的起止标记可省略；`pad_start/pad_end` 默认空格填充。 |
 | `usepy.date` | 11 | `format` 默认 `"%Y-%m-%d %H:%M:%S"`；`timestamp` 默认当前时间、10 位；`parse` 可传精确 `fmt`，否则只尝试内置格式。 |
 | `usepy.converter` | 10 | 安全转换失败时通常返回调用方给的 `default`（默认 `None`）；`to_json` 默认紧凑输出、保留非 ASCII；`to_uuid` 默认 v4。 |
-| `usepy.validator` | 6 | `is_url` 默认只允许 HTTP/HTTPS；`is_empty` 把空白字符串、空容器、`0`、`False` 都视为空；`is_number(True)` 为 `True`。 |
+| `usepy.validator` | 6 | `is_url` 默认只允许 HTTP/HTTPS，要求 http/https 的 netloc 非空且拒绝含空白的 URL（不做 DNS/主机名校验）；`is_empty` 把空白字符串、空容器、`0`、`False` 都视为空；`is_number(True)` 为 `True`。 |
 | `usepy.decorator` | 7 | `retry` 默认 3 次、间隔 1 秒；`catch_error` 默认返回 `None`；节流/防抖延时由调用方必填。 |
-| `usepy.misc` | 2 | 无配置；`dynamic_import` 返回 `(module, attribute)`，找不到属性时 attribute 为 `None`。 |
+| `usepy.misc` | 2 | 无配置；`dynamic_import` 返回 `(module, attribute)`，找不到属性时 attribute 为 `None`，导入失败抛 `ImportError` 且不残留 `sys.path` 修改。 |
 
 ## Common pitfalls
 
 1. **顶层 `__all__` 已是完整分类索引**：`usepy.__all__` 含全部 94 个名字（八个分类 `__all__` 的并集），`from usepy import *` 会一次性拿到全部公开 API。注意它仍会遮蔽同名内置函数，详见下一条。
 2. **`format`、`get`、`parse`、`find` 会遮蔽同名内置函数/局部函数**：在模块里同时使用内置 `format`/`get` 或本地 `parse` 时，优先写 `from usepy.date import format as format_datetime` 这类别名。
 3. **工厂装饰器不要漏括号**：`@retry(...)`、`@catch_error(...)`、`@throttle(...)`、`@debounce(...)` 都需要参数；`@memoize`、`@singleton` 则直接使用。
-4. **`throttle`/`debounce` 的返回语义不是返回值缓存**：被节流的调用返回 `None`；防抖包装器立即返回 `None`，真正执行在计时器线程里。不要依赖包装器返回值确认副作用完成。
+4. **`throttle`/`debounce` 的返回语义不是返回值缓存**：被节流的调用返回 `None`；防抖包装器立即返回 `None`。同步函数的防抖在 `threading.Timer` 线程执行；异步函数的防抖在调用方事件循环/线程中通过 `call_later` 调度，若 loop 在延迟到期前关闭，这次调用会被取消、不再执行。不要依赖包装器返回值确认副作用完成。
 5. **`retry` 最后一次抛的是自己的 `MaxRetryError`**：它把最后一次原始异常写进消息，但抛出类型已改变；只希望吞错时改用 `catch_error`。
 6. **`catch_error` 不保留异步语义**：它使用普通同步 wrapper，不能可靠捕获 `await` 阶段的异常；异步函数请显式 `try/except`，或组合支持异步的重试。
 7. **`singleton` 在构造后忽略参数**：`Service(1)` 与 `Service(2)` 返回同一对象，第二次参数不会重新初始化实例。
